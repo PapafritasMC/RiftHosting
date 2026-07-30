@@ -1,0 +1,50 @@
+# Ejemplo de configuración básica de Wings para un nodo Pterodactyl
+# Reemplaza los valores de `fqdn`, `token_id`, `token`, y `allowed_images` según tu entorno.
+
+---
+
+# Dominio o IP pública del nodo
+fqdn: "tu-dominio.com"
+
+# Puerto HTTPS para Wings. Usualmente 8080 o 8081.
+## Si tu nodo usa TLS propio, ajusta `secure: true`
+
+# Puerto del daemon para conexión desde el panel
+# El panel debe poder acceder a este puerto.
+
+# Token del nodo, generado en el panel
+token_id: "00000000-0000-0000-0000-000000000000"
+token: "tu-token-aqui"
+
+# Puerto de Wings
+listen: "0.0.0.0:8080"
+
+# Si tu nodo debe usar TLS directo
+# secure: true
+# ssl:
+#   cert: "/etc/letsencrypt/live/tu-dominio.com/fullchain.pem"
+#   key: "/etc/letsencrypt/live/tu-dominio.com/privkey.pem"
+
+# Límites de recursos y subida
+upload_limit: 100
+
+# Ruta de datos del daemon
+data: "/var/lib/pterodactyl"
+
+# Usuarios y UIDs que ejecutan los procesos
+debug: false
+
+# Imágenes autorizadas para contenedores Docker
+allowed_images:
+  - "ghcr.io/pterodactyl/yolks:debian-12"
+  - "ghcr.io/pterodactyl/yolks:ubuntu-22.04"
+
+# Configuración del socket
+socket:
+  host: "127.0.0.1"
+  port: 8080
+
+# Proxies
+remote:
+  host: "127.0.0.1"
+  port: 8080
